@@ -1,0 +1,18 @@
+{
+  "name": "Lesson5_fix",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sass": "./sass scss:css --watch",
+    "sass-build": "./sass scss:css --no-source-map",
+    "server": "node server.js",
+    "server-python": "python3 -m http.server 8080",
+    "server-alt": "python3 -m http.server 8000",
+    "dev": "npm run sass & npm run server",
+    "build": "./sass scss:css --no-source-map"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

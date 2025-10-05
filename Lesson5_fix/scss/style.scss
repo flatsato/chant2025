@@ -2,22 +2,22 @@
     Foundation
 ========================================================================== */
 
-@import "mixin";
-@import "animation";
-@import "breakpoint";
-@import "font";
-@import "function";
-@import "reset";
+@use "mixin";
+@use "animation";
+@use "breakpoint";
+@use "font";
+@use "function";
+@use "reset";
 
 /* ==========================================================================
     Layout
 ========================================================================== */
 .l_container {
   position: relative;
-  @include touch {
+  @include breakpoint.touch {
     padding-top: 70px;
   }
-  @include desktop {
+  @include breakpoint.desktop {
     padding-top: 100px;
   }
 }
@@ -28,10 +28,10 @@
   width: 100%;
   z-index: 100;
   transition: background-color 0.3s linear;
-  @include touch {
+  @include breakpoint.touch {
     height: 70px;
   }
-  @include desktop {
+  @include breakpoint.desktop {
     display: flex;
     height: 100px;
     padding: 0 32px 0 40px;
@@ -40,7 +40,7 @@
     background-color: #fff;
   }
   a {
-    text-decoration: none;
+    //text-decoration: none;
   }
   &__inner {
     display: flex;
@@ -49,7 +49,7 @@
     height: 70px;
     padding: 0 20px;
     background-color: #fff;
-    @include desktop {
+    @include breakpoint.desktop {
       height: 100px;
       padding: 0;
     }
@@ -57,14 +57,14 @@
   &__logo {
     width: 160px;
     height: auto;
-    @include ov;
-    @include desktop {
+    @include mixin.ov;
+    @include breakpoint.desktop {
       width: 240px;
     }
     svg {
       width: 160px;
       height: 40px;
-      @include desktop {
+      @include breakpoint.desktop {
         width: 240px;
         height: 60px;
       }
@@ -81,7 +81,7 @@
   .l_gnav {
     opacity: 0;
     transition: opacity 0.3s linear;
-    @include desktop {
+    @include breakpoint.desktop {
       opacity: 1;
     }
   }
@@ -93,7 +93,7 @@
     background: none;
     display: block;
     z-index: 500;
-    @include desktop {
+    @include breakpoint.desktop {
       display: none;
     }
     span {
@@ -146,7 +146,7 @@
   }
   //ハンバーガー ここまで
   @at-root body.is-openMenu {
-    @include touch {
+    @include breakpoint.touch {
       position: fixed;
       background-color: #a18f67;
       pointer-events: auto;
@@ -155,7 +155,7 @@
       background-color: transparent;
     }
     .l_header__logo {
-      @include touch {
+      @include breakpoint.touch {
         color: #fff;
       }
     }
@@ -164,7 +164,7 @@
       opacity: 1;
       height: calc(100vh - 70px);
       background-color: #a18f67;
-      @include desktop {
+      @include breakpoint.desktop {
         display: none;
       }
     }
@@ -173,10 +173,10 @@
 .l_gnav {
   align-items: center;
   justify-content: center;
-  @include touch {
+  @include breakpoint.touch {
     padding-top: 40px;
   }
-  @include desktop {
+  @include breakpoint.desktop {
     flex: auto;
   }
   &__list {
@@ -186,22 +186,22 @@
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
-    @include desktop {
+    @include breakpoint.desktop {
       flex-direction: row;
       justify-content: flex-end;
       height: 100px;
     }
   }
   &__item {
-    @include fz(18);
-    @include font-webfont_Lato;
+    @include font.fz(18);
+    @include font.font-webfont_Lato;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    @include desktop {
-      @include fz(15);
+    @include breakpoint.desktop {
+      @include font.fz(15);
     }
     & + & {
-      @include touch {
+      @include breakpoint.touch {
         margin-top: 26px;
       }
     }
@@ -211,7 +211,7 @@
       padding: 0 20px;
       color: #fff;
       text-align: center;
-      @include desktop {
+      @include breakpoint.desktop {
         color: #9b875a;
       }
     }
@@ -220,7 +220,7 @@
       overflow: hidden;
       border: 2px solid #fff;
       border-radius: 24px;
-      @include desktop {
+      @include breakpoint.desktop {
         border-color: #9b875a;
         border-radius: 20px;
       }
@@ -230,7 +230,7 @@
         line-height: 48px;
         transition: background-color 0.2s ease-in-out;
         text-transform: uppercase;
-        @include desktop {
+        @include breakpoint.desktop {
           width: 136px;
           line-height: 36px;
         }
@@ -246,7 +246,7 @@
 .l_breadcrumb {
   padding: 16px 20px 22px;
   background-color: #e2ded4;
-  @include desktop {
+  @include breakpoint.desktop {
     padding: 16px 40px 22px;
   }
   &__list {
@@ -255,8 +255,8 @@
     flex-wrap: wrap;
   }
   &__item {
-    @include fz(12);
-    @include font-webfont_Lato;
+    @include font.fz(12);
+    @include font.font-webfont_Lato;
     margin-top: 6px;
     & + & {
       &::before {
@@ -282,21 +282,21 @@
   padding-top: 0;
   padding-bottom: 40px;
   background-color: #ebe9e4;
-  @include desktop {
+  @include breakpoint.desktop {
     padding-top: 20px;
     padding-bottom: 85px;
   }
 }
 .l_footer {
   position: relative;
-  background-color: $color_primary;
+  background-color: function.$color_primary;
   &__copy {
-    @include fz(10);
+    @include font.fz(10);
     display: flex;
     flex-direction: row-reverse;
     margin-top: 30px;
     color: #fff;
-    @include desktop {
+    @include breakpoint.desktop {
       align-items: flex-end;
       margin-top: inherit;
     }
@@ -308,7 +308,7 @@
     min-height: 200px;
     padding: 24px 30px 20px;
     margin: 0 auto;
-    @include desktop {
+    @include breakpoint.desktop {
       flex-direction: row;
       max-width: 1280px;
       padding: 30px 50px;
@@ -317,7 +317,7 @@
   &__nav {
     display: flex;
     flex-direction: column;
-    @include desktop {
+    @include breakpoint.desktop {
       flex-direction: row;
     }
     &Body {
@@ -325,7 +325,7 @@
       flex-direction: row;
       & + & {
         margin-top: 30px;
-        @include desktop {
+        @include breakpoint.desktop {
           margin-top: inherit;
           margin-left: 50px;
         }
@@ -333,11 +333,11 @@
     }
     &Name {
       color: #958154;
-      @include fz(12);
+      @include font.fz(12);
       text-transform: uppercase;
       white-space: nowrap;
       margin-top: 6px;
-      @include mobile {
+      @include breakpoint.mobile {
         width: 7em;
       }
     }
@@ -347,22 +347,22 @@
       align-items: flex-start;
       margin-left: 10px;
       flex-wrap: wrap;
-      @include desktop {
+      @include breakpoint.desktop {
         flex-direction: column;
         margin-left: 28px;
       }
     }
     &Item {
       position: relative;
-      @include fz(12);
+      @include font.fz(12);
       margin-top: 6px;
       text-transform: uppercase;
       & + & {
-        @include desktop {
+        @include breakpoint.desktop {
           margin-top: 6px;
         }
         &::before {
-          @include touch {
+          @include breakpoint.touch {
             display: inline;
             color: #fff;
             content: "｜";
@@ -372,7 +372,7 @@
       a {
         color: #fff;
         text-decoration: none;
-        @include desktop {
+        @include breakpoint.desktop {
           padding: 6px 0;
         }
       }
@@ -387,23 +387,23 @@
 .c_cards {
   display: flex;
   flex-wrap: wrap;
-  @include touch {
+  @include breakpoint.touch {
     margin-left: 4px;
     margin-right: 4px;
   }
-  @include desktop {
+  @include breakpoint.desktop {
     max-width: 1000px;
     margin-top: inherit;
     margin-right: auto;
     margin-left: auto;
   }
   &__item {
-    @include touch {
+    @include breakpoint.touch {
       width: 32%;
       margin-top: 2%;
       margin-left: 2%;
     }
-    @include desktop {
+    @include breakpoint.desktop {
       margin-top: 20px;
       margin-left: 20px;
     }
@@ -413,7 +413,7 @@
   }
   &__item:nth-child(3n + 1) {
     margin-left: 0;
-    @include desktop {
+    @include breakpoint.desktop {
       margin-left: 0;
     }
   }
@@ -440,7 +440,7 @@
       height: 90px;
       overflow: hidden;
       img {
-        @include object-fit;
+        @include mixin.object-fit;
         width: auto;
         max-width: inherit;
         height: 100%;
@@ -457,37 +457,37 @@
       margin-top: -4px;
     }
     &Price {
-      @include fz(18);
+      @include font.fz(18);
       font-weight: bold;
       text-align: right;
     }
   }
   &__price {
     margin: 20px 20px 0;
-    @include desktop {
+    @include breakpoint.desktop {
       margin: 30px 0 0;
     }
     &Item {
       font-weight: bold;
       line-height: 1;
       text-align: right;
-      @include fz(30);
+      @include font.fz(30);
       & + & {
         margin-top: 16px;
-        @include desktop {
+        @include breakpoint.desktop {
           margin-top: 20px;
         }
       }
     }
     &Text {
-      @include fz(16);
+      @include font.fz(16);
       margin-right: 10px;
       font-weight: normal;
     }
   }
 }
 .c_detail {
-  @include touch {
+  @include breakpoint.touch {
     background: #fff;
   }
   &__inner {
@@ -495,7 +495,7 @@
     max-width: 1200px;
     margin: 0 auto;
     flex-direction: column;
-    @include desktop {
+    @include breakpoint.desktop {
       flex-direction: row;
       padding-bottom: 80px;
     }
@@ -504,32 +504,27 @@
     position: relative;
     width: 100%;
     height: auto;
-    @include desktop {
+    @include breakpoint.desktop {
       max-width: 600px;
       height: 700px;
       margin-top: -20px;
     }
     .swiper-container {
       .swiper-slide {
-        @include desktop {
-          height: 700px;
-        }
         img {
-          @include object-fit;
+          @include mixin.object-fit;
           max-width: inherit;
           width: 100%;
           height: auto;
-          @include desktop {
-            width: auto;
-            height: 700px;
-          }
         }
       }
       .swiper-button-prev,
       .swiper-button-next {
         width: 50px;
         height: 50px;
-        @include ov;
+        margin-top: -60px;
+        color: #3e2b00;
+        @include mixin.ov;
         &::after {
           content: "";
           display: block;
@@ -540,14 +535,14 @@
         }
       }
       .swiper-button-prev {
-        transform: rotate(180deg);
+       left: 30px;
       }
       .swiper-button-white {
       }
     }
     .gallery-thumbs {
       display: none;
-      @include desktop {
+      @include breakpoint.desktop {
         display: block;
         position: absolute;
         max-height: 100px;
@@ -555,8 +550,8 @@
         width: 100%;
         max-width: 550px;
         z-index: 10;
-        bottom: 0;
-        left: calc(100% + 60px);
+        bottom: -20px;
+        left: 30px;
       }
       .swiper-slide {
         width: 100px;
@@ -568,7 +563,7 @@
             display: block;
             width: 100%;
             height: 100%;
-            border: 2px solid $color_primary;
+            border: 2px solid function.$color_primary;
             position: absolute;
             pointer-events: none;
             z-index: 5;
@@ -592,7 +587,7 @@
     align-items: center;
     padding-bottom: 20px;
     margin: 0 20px;
-    @include desktop {
+    @include breakpoint.desktop {
       padding-bottom: 70px;
       padding-left: 5%;
       margin: 0 30px;
@@ -601,18 +596,18 @@
   &__name {
     display: flex;
     flex-direction: column;
-    @include mobile {
+    @include breakpoint.mobile {
       width: 100%;
     }
-    @include desktop {
+    @include breakpoint.desktop {
       margin-top: 30px;
     }
     &Sub {
-      @include fz(14);
+      @include font.fz(14);
       margin-top: 10px;
       color: #9b875a;
-      @include desktop {
-        @include fz(18);
+      @include breakpoint.desktop {
+        @include font.fz(18);
         margin-top: inherit;
         order: 1;
       }
@@ -620,10 +615,10 @@
     &Title {
       font-weight: bold;
       margin-top: 30px;
-      @include fz(20);
+      @include font.fz(20);
       line-height: 1.3;
-      @include desktop {
-        @include fz(36);
+      @include breakpoint.desktop {
+        @include font.fz(36);
         order: 2;
         margin-top: 10px;
       }
@@ -631,24 +626,24 @@
     &Price {
       margin-top: 30px;
       font-weight: bold;
-      @include fz(20);
+      @include font.fz(20);
       text-align: right;
-      @include desktop {
+      @include breakpoint.desktop {
         text-align: inherit;
-        @include fz(32);
+        @include font.fz(32);
         margin-top: 50px;
         order: 3;
       }
     }
   }
   &__lead {
-    @include fz(16);
-    line-height: (28 / 16);
+    @include font.fz(16);
+    line-height: 1.5;
     margin-top: 20px;
-    @include mobile {
-      @include fz(12);
+    @include breakpoint.mobile {
+      @include font.fz(12);
     }
-    @include desktop {
+    @include breakpoint.desktop {
       margin: 60px 0 30px;
       order: 5;
     }
@@ -656,7 +651,7 @@
   &__btn {
     margin-top: 24px;
     max-width: 314px;
-    @include desktop {
+    @include breakpoint.desktop {
       order: 4;
     }
     .e_btn {
@@ -667,7 +662,7 @@
 
 .c_form {
   margin: 12px 15px 0;
-  @include desktop {
+  @include breakpoint.desktop {
     width: 400px;
     margin: 60px auto 0;
   }
@@ -700,7 +695,7 @@
     margin-top: 40px;
     &__note {
       margin-top: 20px;
-      @include fz(12);
+      @include font.fz(12);
     }
   }
 }
@@ -708,14 +703,14 @@
   position: relative;
   overflow: hidden;
   background-color: #ded6c5;
-  @include desktop {
+  @include breakpoint.desktop {
     height: 360px;
   }
   &__inner {
     z-index: 10;
     width: 100%;
     overflow: visible;
-    @include desktop {
+    @include breakpoint.desktop {
       max-width: 1024px;
       height: 360px;
       margin: 0 auto;
@@ -729,7 +724,7 @@
     width: 100%;
     height: inherit;
     margin: 0;
-    @include desktop {
+    @include breakpoint.desktop {
       min-width: inherit;
     }
     picture {
@@ -751,8 +746,8 @@
     color: #fff;
     text-align: center;
     letter-spacing: 0.05em;
-    @include fz(16);
-    @include desktop {
+    @include font.fz(16);
+    @include breakpoint.desktop {
       top: 63%;
     }
     p {
@@ -783,16 +778,16 @@
 }
 .c_memberLogin {
   padding-top: 40px;
-  @include desktop {
+  @include breakpoint.desktop {
     padding-top: 80px;
   }
 }
 .c_point {
-  @include desktop {
+  @include breakpoint.desktop {
     background-color: #fff;
   }
   &__inner {
-    @include desktop {
+    @include breakpoint.desktop {
       max-width: 1000px;
       padding-top: 45px;
       padding-bottom: 50px;
@@ -804,7 +799,7 @@
     flex-direction: column;
     padding: 30px 25px;
     background: #ebe9e4;
-    @include desktop {
+    @include breakpoint.desktop {
       padding: 36px 25px;
       margin-top: 40px;
       flex-direction: row;
@@ -812,42 +807,42 @@
   }
   &__item {
     padding: 20px 20px;
-    @include touch {
+    @include breakpoint.touch {
       background-color: #fff;
     }
-    @include desktop {
-      width: (100% / 3);
+    @include breakpoint.desktop {
+      width: 33.3%;
       padding: 0 20px 58px;
     }
     & + & {
       border-top: 2px solid #ebe9e4;
-      @include desktop {
+      @include breakpoint.desktop {
         border-top: none;
-        border-left: 2px solid $color_primary;
+        border-left: 2px solid function.$color_primary;
       }
     }
     &Title {
-      @include fz(16);
+      @include font.fz(16);
       font-weight: bold;
-      line-height: (26 / 18);
-      @include desktop {
-        @include fz(24);
-        line-height: (36 / 24);
+      line-height: 1.5;
+      @include breakpoint.desktop {
+        @include font.fz(24);
+        line-height: 1.6;
       }
     }
     &Text {
       margin-top: 10px;
-      @include fz(16);
-      line-height: (24 / 16);
-      @include mobile {
-        @include fz(12);
+      @include font.fz(16);
+      line-height: 1.5;
+      @include breakpoint.mobile {
+        @include font.fz(12);
       }
     }
   }
 }
 .c_recommend {
   background-color: #ebe9e4;
-  @include desktop {
+  @include breakpoint.desktop {
     padding-top: 80px;
   }
 }
@@ -856,12 +851,12 @@
     position: relative;
     padding-top: 20px;
     padding-bottom: 28px;
-    @include desktop {
+    @include breakpoint.desktop {
       padding-bottom: 38px;
       margin-bottom: 50px;
     }
     &::before {
-      @include desktop {
+      @include breakpoint.desktop {
         position: absolute;
         bottom: 0;
         left: 50%;
@@ -875,11 +870,11 @@
     }
     &Title {
       text-transform: uppercase;
-      @include fz(16);
-      @include font-webfont_Lato;
+      @include font.fz(16);
+      @include font.font-webfont_Lato;
       text-align: center;
-      @include desktop {
-        @include fz(30);
+      @include breakpoint.desktop {
+        @include font.fz(30);
       }
     }
   }
@@ -904,8 +899,8 @@ input {
     height: 50px;
     transition: 0.3s ease-in-out;
     border-radius: 24px;
-    @include fz(16);
-    @include desktop {
+    @include font.fz(16);
+    @include breakpoint.desktop {
       padding: 0 70px;
     }
     & + & {
@@ -937,11 +932,11 @@ input {
       }
     }
     &._brown {
-      background-color: $color_primary;
+      background-color: function.$color_primary;
       color: #fff;
-      border: 2px solid $color_primary;
+      border: 2px solid function.$color_primary;
       &:hover {
-        color: $color_primary;
+        color: function.$color_primary;
         background: #fff;
       }
     }
@@ -960,7 +955,7 @@ input {
   }
   &._w460 {
     width: 100%;
-    @include desktop {
+    @include breakpoint.desktop {
       width: 460px;
     }
     a,
@@ -979,7 +974,7 @@ input {
     input {
       height: 45px;
       border-radius: 45px;
-      @include desktop {
+      @include breakpoint.desktop {
         letter-spacing: 0.18em;
       }
     }
@@ -1006,13 +1001,13 @@ input {
   overflow: hidden;
   background-color: #fff;
   border-radius: 3px;
-  @include desktop {
+  @include breakpoint.desktop {
     border-radius: 6px;
   }
   &__link {
     display: block;
     text-decoration: none;
-    @include ov_zoomimg;
+    @include mixin.ov_zoomimg;
     &:hover {
       .e_card__title {
         color: #9b875a;
@@ -1023,14 +1018,14 @@ input {
     height: 33.3vw;
     overflow: hidden;
     display: block;
-    @include desktop {
+    @include breakpoint.desktop {
       height: 180px;
     }
     img {
       width: auto;
       height: 100%;
-      @include object-fit;
-      @include desktop {
+      @include mixin.object-fit;
+      @include breakpoint.desktop {
         width: 100%;
         height: auto;
       }
@@ -1042,24 +1037,24 @@ input {
     justify-content: space-between;
     min-height: 80px;
     padding: 6px 10px 14px;
-    @include desktop {
+    @include breakpoint.desktop {
       padding: 10px 16px 14px;
     }
   }
   &__title {
-    @include fz(12);
+    @include font.fz(12);
     transition: color 0.2s;
-    @include desktop {
-      @include fz(16);
+    @include breakpoint.desktop {
+      @include font.fz(16);
     }
   }
   &__price {
     line-height: 1;
     color: #9b875a;
     text-align: right;
-    @include fz(14);
-    @include desktop {
-      @include fz(16);
+    @include font.fz(14);
+    @include breakpoint.desktop {
+      @include font.fz(16);
     }
   }
 }

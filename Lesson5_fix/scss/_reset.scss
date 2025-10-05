@@ -1,11 +1,14 @@
+@use "font";
+@use "function";
+
 html {
   //style
 }
 
 body {
-  @include fz(16);
-  color: $color_primary;
-  @include font-JP_sans;
+  @include font.fz(16);
+  color: function.$color_primary;
+  @include font.font-JP_sans;
 }
 
 html > body {

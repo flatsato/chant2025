@@ -1,3 +1,5 @@
+@use "sass:math";
+
 //@include linkColor($color);
 @mixin linkColor($color) {
   color: $color;
@@ -47,7 +49,7 @@
 //横幅 px → % 変換
 // @include widtnPercent(子要素, 親要素);
 @mixin widtnPercent($pxWidth, $parentPxWidth) {
-  width: floor((($pxWidth / $parentPxWidth) * 10000%) / 100);
+  width: floor((math.div($pxWidth, $parentPxWidth) * 10000%) * 0.01);
 }
 
 /* ============================================ */
@@ -62,13 +64,13 @@
 //font-size可変 SP
 // @include fzPercentSP(px);
 @mixin fzPercentSP($pxWidth) {
-  font-size: (($pxWidth / 320 /*SPデザイン横幅*/) * 10000vw) / 100;
+  font-size: (math.div($pxWidth, 320) * 10000vw) * 0.01;
 }
 
 //font-size可変 PC
 // @include fzPercentPC(px);
 @mixin fzPercentPC($pxWidth) {
-  font-size: (($pxWidth / 1200 /*PCデザイン横幅*/) * 10000vw) / 100;
+  font-size: (math.div($pxWidth, 1200) * 10000vw) * 0.01;
 }
 
 /* ============================================ */
@@ -96,4 +98,22 @@
   overflow: hidden;
   clip: rect(1px 1px 1px 1px);
   border: 0;
+}
+
+/* ============================================ */
+
+// overflow: hidden
+@mixin ov {
+  overflow: hidden;
+}
+
+// zoom image effect
+@mixin ov_zoomimg {
+  overflow: hidden;
+  img {
+    transition: transform 0.3s ease;
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
 }
